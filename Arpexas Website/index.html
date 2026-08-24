@@ -3,744 +3,1117 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arpexas | Professional Veterinary Consulting Services</title>
+    <title>Arpexas | Precision Livestock Technology & Vaccine Development</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    
     <style>
-        * {
+        /* ============================================
+           ARPEXAS - Modern Minimal Startup Style
+           ============================================ */
+
+        :root {
+            --color-primary: #4A9BAD;
+            --color-primary-light: #7CC5D4;
+            --color-primary-dark: #3A7A8A;
+            --color-accent: #8DD4E4;
+            
+            --color-white: #FFFFFF;
+            --color-off-white: #FAFBFC;
+            --color-gray-50: #F8FAFC;
+            --color-gray-100: #F1F5F9;
+            --color-gray-200: #E2E8F0;
+            --color-gray-300: #CBD5E1;
+            --color-gray-400: #94A3B8;
+            --color-gray-500: #64748B;
+            --color-gray-600: #475569;
+            --color-gray-700: #334155;
+            --color-gray-800: #1E293B;
+            --color-gray-900: #0F172A;
+            
+            --font-display: 'Instrument Serif', Georgia, serif;
+            --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            --space-3xl: 4rem;
+            --space-4xl: 6rem;
+            --space-5xl: 8rem;
+            
+            --container-max: 1200px;
+            --container-padding: 1.5rem;
+            
+            --transition-fast: 150ms ease;
+            --transition-base: 250ms ease;
+            
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-full: 9999px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
         }
-        
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: var(--font-body);
+            font-size: 16px;
             line-height: 1.6;
-            color: #1e293b;
-            background: #ffffff;
+            color: var(--color-gray-700);
+            background-color: var(--color-white);
         }
-        
-        .container {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 24px;
+
+        img { max-width: 100%; height: auto; display: block; }
+        a { color: inherit; text-decoration: none; transition: color var(--transition-fast); }
+        button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-body);
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--color-gray-900);
         }
-        
-        /* Professional Header */
-        header {
-            background: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-lg);
         }
-        
-        nav {
-            display: flex;
-            justify-content: space-between;
+
+        .section-title em {
+            font-family: var(--font-body);
+            font-style: normal;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .section-tag {
+            display: inline-flex;
             align-items: center;
-            padding: 20px 0;
+            gap: var(--space-sm);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-primary);
+            margin-bottom: var(--space-md);
         }
-        
-        .logo {
-            height: 45px;
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--color-gray-500);
+            max-width: 600px;
         }
-        
-        .logo img {
-            height: 100%;
-            width: auto;
+
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
         }
+
+        .section {
+            padding: var(--space-5xl) 0;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-gray-200);
+        }
+
+        .nav-container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: var(--space-md) var(--container-padding);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .logo-image {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+        }
+
+        /* Legacy CSS logo removed – using image instead */
+
         
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: var(--color-gray-900);
+        }
+
         .nav-links {
             display: flex;
-            gap: 48px;
-            list-style: none;
+            align-items: center;
+            gap: var(--space-xl);
         }
-        
-        .nav-links a {
-            text-decoration: none;
-            color: #475569;
-            font-size: 14px;
+
+        .nav-link {
+            font-size: 0.875rem;
             font-weight: 500;
-            letter-spacing: 0.5px;
-            transition: color 0.2s;
-            text-transform: uppercase;
+            color: var(--color-gray-600);
         }
-        
-        .nav-links a:hover {
-            color: #5ba3b5;
+
+        .nav-link:hover { color: var(--color-primary); }
+
+        .nav-link-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-gray-600);
         }
-        
-        /* Hero Section - Professional */
+
+        .nav-link-icon:hover {
+            color: var(--color-primary);
+        }
+
+        .nav-link-cta {
+            padding: var(--space-sm) var(--space-lg);
+            background: var(--color-gray-900);
+            color: var(--color-white) !important;
+            border-radius: var(--radius-full);
+        }
+
+        .nav-link-cta:hover { background: var(--color-primary); }
+
+        /* Hero Section */
         .hero {
-            margin-top: 80px;
-            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
-            padding: 120px 0 100px;
             position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: var(--space-5xl) 0;
             overflow: hidden;
         }
-        
-        .hero::before {
-            content: '';
+
+        .hero-bg {
             position: absolute;
-            top: 50px;
-            right: 10%;
-            width: 250px;
-            height: 250px;
-            background-image: url('https://i.imgur.com/circle-logo.png');
-            background-size: contain;
-            background-repeat: no-repeat;
-            opacity: 0.06;
+            inset: 0;
+            z-index: -1;
         }
-        
+
+        .hero-gradient {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(74, 155, 173, 0.15), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 60%, rgba(141, 212, 228, 0.1), transparent);
+        }
+
+        .hero-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(74, 155, 173, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: linear-gradient(to bottom, transparent, white 20%, white 80%, transparent);
+        }
+
         .hero-content {
-            max-width: 800px;
-            position: relative;
-            z-index: 1;
-        }
-        
-        .hero-tag {
-            display: inline-block;
-            background: #e6f4f7;
-            color: #4a8a9a;
-            padding: 8px 16px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 24px;
-        }
-        
-        .hero h1 {
-            font-size: 48px;
-            font-weight: 700;
-            line-height: 1.1;
-            color: #0f172a;
-            margin-bottom: 24px;
-        }
-        
-        .hero h1 span {
-            color: #5ba3b5;
-        }
-        
-        .hero p {
-            font-size: 18px;
-            color: #475569;
-            line-height: 1.8;
-            margin-bottom: 40px;
-        }
-        
-        .hero-cta {
-            display: inline-block;
-            background: #5ba3b5;
-            color: white;
-            padding: 16px 32px;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 14px;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            transition: background 0.2s;
-        }
-        
-        .hero-cta:hover {
-            background: #4a8a9a;
-        }
-        
-        /* Services Section - Corporate Style */
-        .services {
-            padding: 100px 0;
-            background: #ffffff;
-        }
-        
-        .section-header {
-            text-align: center;
-            margin-bottom: 80px;
-        }
-        
-        .section-tag {
-            color: #5ba3b5;
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 16px;
-        }
-        
-        .section-title {
-            font-size: 42px;
-            font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 20px;
-        }
-        
-        .section-subtitle {
-            font-size: 18px;
-            color: #64748b;
-            max-width: 600px;
+            max-width: var(--container-max);
             margin: 0 auto;
-            line-height: 1.6;
+            padding: 0 var(--container-padding);
+            padding-top: var(--space-4xl);
         }
-        
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 32px;
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--color-primary);
+            margin-bottom: var(--space-xl);
+            animation: fadeInUp 0.8s ease forwards;
         }
-        
-        .service-card {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            padding: 48px 32px;
-            transition: all 0.3s;
-            position: relative;
-            border-top: 3px solid #5ba3b5;
+
+        .tag-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--color-primary);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
         }
-        
-        .service-card:hover {
-            background: #ffffff;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
-            transform: translateY(-4px);
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
         }
-        
-        .service-icon {
-            width: 50px;
-            height: 50px;
-            margin-bottom: 24px;
-            background-image: url('https://i.imgur.com/circle-logo.png');
-            background-size: contain;
-            background-repeat: no-repeat;
-            opacity: 0.2;
+
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 500;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: var(--space-xl);
         }
-        
-        .service-number {
-            position: absolute;
-            top: 32px;
-            right: 32px;
-            font-size: 48px;
-            font-weight: 800;
-            color: #e6f4f7;
+
+        .title-line {
+            display: block;
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
         }
-        
-        .service-card h3 {
-            font-size: 20px;
+
+        .title-line:nth-child(1) { animation-delay: 0.1s; }
+        .title-line:nth-child(2) { animation-delay: 0.2s; }
+
+        .title-accent {
+            font-family: var(--font-body);
+            font-style: normal;
             font-weight: 600;
-            color: #0f172a;
-            margin-bottom: 16px;
-            position: relative;
-            z-index: 1;
+            color: var(--color-primary);
         }
-        
-        .service-card p {
-            color: #64748b;
-            font-size: 14px;
-            line-height: 1.8;
-            margin-bottom: 24px;
-            position: relative;
-            z-index: 1;
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--color-gray-500);
+            max-width: 600px;
+            margin-bottom: var(--space-2xl);
+            animation: fadeInUp 0.8s ease 0.3s forwards;
+            opacity: 0;
         }
-        
-        .service-list {
-            list-style: none;
-            font-size: 13px;
-            color: #475569;
-            position: relative;
-            z-index: 1;
+
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+            opacity: 0;
         }
-        
-        .service-list li {
-            padding: 6px 0;
-            border-bottom: 1px solid #e2e8f0;
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        
-        .service-list li:before {
-            content: '•';
-            color: #5ba3b5;
-            font-weight: bold;
-            display: inline-block;
-            width: 1em;
-            margin-left: -1em;
-            padding-left: 1em;
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-md) var(--space-xl);
+            font-size: 0.875rem;
+            font-weight: 600;
+            border-radius: var(--radius-full);
+            transition: all var(--transition-base);
         }
-        
-        /* Professional About Section */
-        .about {
-            padding: 100px 0;
-            background: #f8fafc;
-            position: relative;
+
+        .btn-primary {
+            background: var(--color-gray-900);
+            color: var(--color-white);
         }
-        
-        .about::after {
-            content: '';
-            position: absolute;
-            bottom: 50px;
-            left: 5%;
-            width: 150px;
-            height: 150px;
-            background-image: url('https://i.imgur.com/circle-logo.png');
-            background-size: contain;
-            background-repeat: no-repeat;
-            opacity: 0.04;
+
+        .btn-primary:hover {
+            background: var(--color-primary);
+            transform: translateY(-2px);
         }
-        
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-gray-700);
+            border: 1px solid var(--color-gray-300);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .btn-arrow {
+            width: 16px;
+            height: 16px;
+            transition: transform var(--transition-fast);
+        }
+
+        .btn:hover .btn-arrow { transform: translateX(4px); }
+
+        /* About Section */
+        .section-about { background: var(--color-off-white); }
+
         .about-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 80px;
-            align-items: center;
-            position: relative;
-            z-index: 1;
+            gap: var(--space-4xl);
+            align-items: start;
         }
-        
-        .about-content h2 {
-            font-size: 36px;
-            font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 24px;
-        }
-        
-        .about-content p {
-            color: #475569;
-            font-size: 16px;
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
-        
-        .about-stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 32px;
-            margin-top: 48px;
-        }
-        
-        .stat-box {
-            background: white;
-            padding: 24px;
-            border-left: 4px solid #5ba3b5;
-        }
-        
-        .stat-value {
-            font-size: 32px;
-            font-weight: 700;
-            color: #5ba3b5;
-            margin-bottom: 4px;
-        }
-        
-        .stat-label {
-            font-size: 12px;
-            color: #64748b;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        
-        .partners {
-            background: white;
-            padding: 32px;
-            border: 1px solid #e2e8f0;
-        }
-        
-        .partners h3 {
-            font-size: 14px;
-            font-weight: 600;
-            color: #64748b;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 24px;
-            text-align: center;
-        }
-        
-        .partner-logos {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
-        }
-        
-        .partner-logo {
-            height: 60px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #94a3b8;
-            font-size: 12px;
-            text-align: center;
-            padding: 8px;
-        }
-        
-        /* Professional Contact Section */
-        .contact {
-            padding: 100px 0;
-            background: #ffffff;
-        }
-        
-        .contact-wrapper {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 80px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-        
-        .contact-info h2 {
-            font-size: 36px;
-            font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 24px;
-        }
-        
-        .contact-info p {
-            color: #475569;
-            font-size: 16px;
-            line-height: 1.8;
-            margin-bottom: 32px;
-        }
-        
-        .contact-details {
-            margin-top: 32px;
-        }
-        
-        .contact-item {
-            margin-bottom: 20px;
-        }
-        
-        .contact-item label {
-            display: block;
-            font-size: 11px;
-            color: #94a3b8;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 4px;
-        }
-        
-        .contact-item span {
-            color: #1e293b;
-            font-size: 16px;
-        }
-        
-        .contact-logo {
-            margin-top: 40px;
-            opacity: 0.3;
-        }
-        
-        .contact-logo img {
-            width: 80px;
-            height: 80px;
-        }
-        
-        .contact-form {
-            background: #f8fafc;
-            padding: 48px;
-            border: 1px solid #e2e8f0;
-            border-top: 3px solid #5ba3b5;
-        }
-        
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-        }
-        
-        .form-group {
-            margin-bottom: 24px;
-        }
-        
-        .form-group.full {
-            grid-column: 1 / -1;
-        }
-        
-        .form-group label {
-            display: block;
-            font-size: 12px;
-            font-weight: 600;
-            color: #475569;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 8px;
-        }
-        
-        .form-group input,
-        .form-group textarea,
-        .form-group select {
-            width: 100%;
-            padding: 12px 16px;
-            background: white;
-            border: 1px solid #cbd5e1;
-            font-size: 15px;
-            color: #1e293b;
-            transition: border-color 0.2s;
-        }
-        
-        .form-group input:focus,
-        .form-group textarea:focus,
-        .form-group select:focus {
-            outline: none;
-            border-color: #5ba3b5;
-        }
-        
-        .form-group textarea {
-            resize: vertical;
-            min-height: 120px;
-        }
-        
-        .submit-btn {
-            background: #5ba3b5;
-            color: white;
-            padding: 14px 32px;
-            border: none;
-            font-size: 13px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            cursor: pointer;
-            transition: background 0.2s;
-            width: 100%;
-        }
-        
-        .submit-btn:hover {
-            background: #4a8a9a;
-        }
-        
-        /* Footer */
-        footer {
-            background: #0f172a;
-            color: #94a3b8;
-            padding: 60px 0 40px;
-        }
-        
-        .footer-top {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 48px;
-            margin-bottom: 48px;
-        }
-        
-        .footer-brand {
+
+        .about-text {
             display: flex;
             flex-direction: column;
+            gap: var(--space-lg);
+            max-width: 65ch; /* print readability */
         }
-        
-        .footer-logo-wrapper {
+
+        .about-text .lead {
+            font-size: 1.125rem;
+            color: var(--color-gray-600);
+        }
+
+        .about-visual { display: grid; gap: var(--space-lg); }
+
+        .about-card {
+            background: var(--color-white);
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-gray-200);
+            transition: all var(--transition-base);
+        }
+
+        .about-card:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-card-highlight {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            border-color: transparent;
+            color: var(--color-white);
+        }
+
+        .about-card-highlight h3,
+        .about-card-highlight p { color: var(--color-white); }
+        .about-card-highlight:hover { border-color: transparent; }
+
+        .about-card-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: var(--space-md);
+        }
+
+        .about-card-icon svg { width: 100%; height: 100%; }
+        .about-card-highlight .about-card-icon svg { stroke: var(--color-white); }
+
+        .about-card h3 {
+            font-size: 1.125rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .about-card p {
+            font-size: 0.875rem;
+            color: var(--color-gray-500);
+        }
+
+        /* Team Section */
+        .team-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3xl); /* two-line visual separation */
+            margin-top: var(--space-3xl);
+        }
+
+        .team-row {
+            background: var(--color-gray-50);
+            border: 1px solid var(--color-gray-200);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl) var(--space-2xl);
+        }
+
+        .team-row-featured {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        .team-row-featured h3,
+        .team-row-featured p {
+            color: var(--color-white);
+        }
+
+        .team-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .team-role {
+            font-weight: 600;
+            color: var(--color-primary-dark);
+            margin-bottom: var(--space-lg);
+        }
+
+        /* Services Section */
+        .section-header { max-width: 600px; margin-bottom: var(--space-4xl); }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-xl);
+        }
+
+        .service-card {
+            position: relative;
+            padding: var(--space-2xl);
+            background: var(--color-gray-50);
+            border-radius: var(--radius-lg);
+            transition: all var(--transition-base);
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            background: var(--color-white);
+            box-shadow: var(--shadow-xl);
+            transform: translateY(-4px);
+        }
+
+        .service-card-featured {
+            background: linear-gradient(135deg, var(--color-gray-900) 0%, var(--color-gray-800) 100%);
+            color: var(--color-white);
+        }
+
+        .service-card-featured:hover {
+            background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+        }
+
+        .service-card-featured h3,
+        .service-card-featured p { color: var(--color-white); }
+
+        .service-number {
+            position: absolute;
+            top: var(--space-lg);
+            right: var(--space-lg);
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--color-gray-200);
+            line-height: 1;
+            opacity: 0.5;
+        }
+
+        .service-card-featured .service-number { color: rgba(255, 255, 255, 0.1); }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: var(--space-lg);
+        }
+
+        .service-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke: var(--color-primary);
+        }
+
+        .service-card-featured .service-icon svg { stroke: var(--color-accent); }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: var(--space-md);
+            position: relative;
+        }
+
+        .service-card p {
+            font-size: 0.9375rem;
+            color: var(--color-gray-500);
+            position: relative;
+        }
+
+        .service-tag {
+            display: inline-block;
+            margin-top: var(--space-lg);
+            padding: var(--space-xs) var(--space-md);
+            background: var(--color-accent);
+            color: var(--color-gray-900);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border-radius: var(--radius-full);
+        }
+
+        /* Projects Section */
+        .section-projects {
+            background: var(--color-gray-900);
+            color: var(--color-white);
+        }
+
+        .section-projects .section-tag { color: var(--color-accent); }
+        .section-projects .section-title { color: var(--color-white); }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-xl);
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: var(--space-2xl);
+            transition: all var(--transition-base);
+        }
+
+        .project-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--color-primary);
+            transform: translateY(-4px);
+        }
+
+        .project-tag {
+            display: inline-block;
+            padding: var(--space-xs) var(--space-md);
+            background: var(--color-primary);
+            color: var(--color-white);
+            font-size: 0.6875rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border-radius: var(--radius-full);
+            margin-bottom: var(--space-md);
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            color: var(--color-white);
+            margin-bottom: var(--space-md);
+        }
+
+        .project-card p {
+            color: var(--color-gray-400);
+            font-size: 0.9375rem;
+            line-height: 1.7;
+        }
+
+        /* Network Section */
+        .section-header-center {
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        .network-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-xl);
+            margin-bottom: var(--space-3xl);
+        }
+
+        .network-category h3 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: var(--space-lg);
+        }
+
+        .network-logos {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .network-logo {
+            padding: var(--space-md) var(--space-lg);
+            background: var(--color-gray-50);
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--color-gray-700);
+            transition: all var(--transition-fast);
+        }
+
+        .network-logo:hover {
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        /* Contact Section */
+        .section-contact { background: var(--color-off-white); }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-4xl);
+            align-items: start;
+        }
+
+        .contact-intro {
+            font-size: 1.125rem;
+            color: var(--color-gray-500);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-md);
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            padding: var(--space-sm);
+            background: var(--color-white);
+            border-radius: var(--radius-md);
+            flex-shrink: 0;
+        }
+
+        .contact-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke: var(--color-primary);
+        }
+
+        .contact-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--color-gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 2px;
+        }
+
+        .contact-value {
+            font-size: 1rem;
+            color: var(--color-gray-700);
+        }
+
+        a.contact-value:hover { color: var(--color-primary); }
+
+        .cta-card {
+            padding: var(--space-3xl);
+            background: var(--color-gray-900);
+            border-radius: var(--radius-lg);
+            text-align: center;
+        }
+
+        .cta-card h3 {
+            font-size: 1.5rem;
+            color: var(--color-white);
+            margin-bottom: var(--space-md);
+        }
+
+        .cta-card p {
+            color: var(--color-gray-400);
+            margin-bottom: var(--space-xl);
+        }
+
+        .btn-large {
+            padding: var(--space-lg) var(--space-2xl);
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--color-gray-900);
+            color: var(--color-gray-400);
+            padding: var(--space-4xl) 0 var(--space-2xl);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: var(--space-3xl);
+            margin-bottom: var(--space-3xl);
+        }
+
+        .footer-logo {
             display: flex;
             align-items: center;
-            gap: 15px;
-            margin-bottom: 20px;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-lg);
         }
-        
-        .footer-logo {
-            width: 45px;
-            height: 45px;
-            opacity: 0.8;
+
+        .footer-logo .logo-circle {
+            width: 36px;
+            height: 36px;
         }
-        
-        .footer-brand h3 {
-            color: white;
-            font-size: 24px;
-            margin: 0;
-        }
-        
-        .footer-brand p {
-            font-size: 14px;
-            line-height: 1.8;
-        }
-        
-        .footer-column h4 {
-            color: white;
-            font-size: 12px;
+
+        .footer-logo span {
+            font-size: 1.125rem;
             font-weight: 600;
+            color: var(--color-white);
+            letter-spacing: 0.05em;
+        }
+
+        .footer-brand p {
+            font-size: 0.875rem;
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--color-white);
             text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 20px;
+            letter-spacing: 0.1em;
+            margin-bottom: var(--space-lg);
         }
-        
-        .footer-column ul {
-            list-style: none;
+
+        .footer-links a {
+            display: block;
+            font-size: 0.875rem;
+            padding: var(--space-xs) 0;
         }
-        
-        .footer-column ul li {
-            margin-bottom: 12px;
-        }
-        
-        .footer-column a {
-            color: #94a3b8;
-            text-decoration: none;
-            font-size: 14px;
-            transition: color 0.2s;
-        }
-        
-        .footer-column a:hover {
-            color: #5ba3b5;
-        }
-        
+
+        .footer-links a:hover { color: var(--color-primary-light); }
+
         .footer-bottom {
-            border-top: 1px solid #1e293b;
-            padding-top: 32px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 13px;
+            padding-top: var(--space-xl);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.875rem;
         }
-        
-        /* Responsive Design */
-        @media (max-width: 1024px) {
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .contact-wrapper {
-                grid-template-columns: 1fr;
-            }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .about-grid, .contact-grid, .network-grid { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: 1fr; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
         }
-        
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            
-            .logo {
-                height: 35px;
-            }
-            
-            .hero h1 {
-                font-size: 36px;
-            }
-            
-            .form-row {
-                grid-template-columns: 1fr;
-            }
-            
-            .footer-top {
-                grid-template-columns: 1fr;
-            }
+
+        @media (max-width: 640px) {
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: var(--space-md); text-align: center; }
         }
     </style>
 </head>
 <body>
-    <!-- Professional Header -->
-    <header>
-        <nav class="container">
-            <div class="logo">
-                <!-- REPLACE THIS WITH YOUR ACTUAL LOGO FILE -->
-                <img src="arpexas-logo.png" alt="Arpexas" onerror="this.style.display='none'; this.parentElement.innerHTML='<h2 style=\'color:#0f172a\'>ARPEXAS</h2>'">
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <img src="arpexas-logo-circle.png" alt="Arpexas logo" class="logo-image">
+                <span class="logo-text">ARPEXAS</span>
+            </a>
+            <div class="nav-links">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#team" class="nav-link">Team</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#network" class="nav-link">Network</a>
+                <a href="https://www.linkedin.com/company/arpexas/" class="nav-link nav-link-icon" target="_blank" rel="noopener" aria-label="Arpexas on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                        <path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.22 8.98h4.56V24H.22zM8.98 8.98h4.38v2.05h.06c.61-1.16 2.1-2.38 4.32-2.38 4.62 0 5.47 3.04 5.47 6.99V24h-4.56v-6.41c0-1.53-.03-3.5-2.13-3.5-2.13 0-2.46 1.66-2.46 3.38V24H8.98z"/>
+                    </svg>
+                </a>
+                <a href="#contact" class="nav-link nav-link-cta">Get in Touch</a>
             </div>
-            <ul class="nav-links">
-                <li><a href="#services">Services</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+        </div>
+    </nav>
 
     <!-- Hero Section -->
-    <section class="hero">
+    <header class="hero">
+        <div class="hero-bg">
+            <div class="hero-gradient"></div>
+            <div class="hero-pattern"></div>
+        </div>
+        <div class="hero-content">
+            
+            <h1 class="hero-title">
+                <span class="title-line">Where Science</span>
+                <span class="title-line title-accent">Meets Scale</span>
+            </h1>
+            <p class="hero-subtitle">
+                Independent validation and strategic consulting across veterinary medicines, vaccines,
+                and precision livestock technologies, supporting evidence-based deployment at scale.
+            </p>
+            <div class="hero-cta">
+                <a href="#contact" class="btn btn-primary">
+                    Start a Conversation
+                    <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="#about" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section class="section section-about" id="about">
         <div class="container">
-            <div class="hero-content">
-                <span class="hero-tag">Global Veterinary Solutions</span>
-                <h1>Advancing Animal Health Through <span>Strategic Innovation</span></h1>
-                <p>Arpexas delivers comprehensive consulting services in vaccine development, precision livestock farming, and technology transfer for Low and Middle Income Countries. We bridge the gap between research and implementation.</p>
-                <a href="#contact" class="hero-cta">Start a Consultation</a>
+            <div class="about-grid">
+                <div class="about-content">
+                    <span class="section-tag">Our Story</span>
+                    <h2 class="section-title">
+                        Grounded in<br>
+                        <em>Animal Science</em>
+                    </h2>
+                    <div class="about-text">
+                        <p class="lead">
+                            Arpexas is entering an exciting new phase—expanding our deep expertise 
+                            in vaccine development and veterinary medicine into the rapidly evolving 
+                            world of precision livestock farming.
+                        </p>
+                        <p>
+                            Founded in 2006, Arpexas has spent nearly two decades 
+                            supporting global animal health companies, SMEs, universities, and charitable 
+                            donors in developing veterinary vaccines, pharmaceuticals, and diagnostics.
+                        </p>
+                        <p>
+                            Now, we're combining this heritage with emerging AI and sensor technologies 
+                            to help transform livestock health monitoring—with a current focus on farmers in Sub-Saharan Africa, South Asia, and emerging commercial dairy systems.
+                        </p>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="about-card">
+                        <div class="about-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <h3>Founded 2006</h3>
+                        <p>Nearly two decades supporting global animal health innovation</p>
+                    </div>
+                    <div class="about-card about-card-highlight">
+                        <div class="about-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                            </svg>
+                        </div>
+                        <h3>Global Reach</h3>
+                        <p style="color: var(--color-white);">Active in developed economies and LMICs across Africa, India, and beyond</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                        </div>
+                        <h3>New Horizons</h3>
+                        <p>Expanding into AI-powered precision livestock farming technologies</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="section section-team" id="team">
+        <div class="container">
+            <span class="section-tag">The Team</span>
+            <h2 class="section-title">
+                Expert-led,<br>
+                <em>Evidence-driven</em>
+            </h2>
+
+            <div class="team-list">
+                <div class="team-row team-row-featured">
+                    <div class="team-text">
+                        <h3>Dr Andy Peters</h3>
+                        <p class="team-role">Managing Director</p>
+                        <p>
+                            Dr Andy Peters leads Arpexas, providing specialist support to the global animal health sector across veterinary vaccines, diagnostics, and enabling technologies. His expertise spans vaccine development and regulation, technology transfer, partnership building, and programme delivery—particularly where robust regulatory strategy and credible routes to market are required.
+                        </p>
+                        <p>
+                            He has held senior roles including Head of European Vaccine R&amp;D at Pfizer Animal Health (now Zoetis), served as Professor of Animal Health and Production at the Royal Veterinary College, and advised UK DEFRA through long-standing committee work. A veterinarian with PhD and DSc degrees, he has published approximately 200 scientific papers and two books, and is currently Visiting Professor of Tropical Veterinary Medicine at the University of Edinburgh and former Director of SEBI-Livestock.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="team-row">
+                    <div class="team-text">
+                        <h3>Dan Peters</h3>
+                        <p class="team-role">Project Lead, LMIC &amp; Digital Livestock Programmes</p>
+                        <p>
+                            Dan Peters MRes leads delivery across Arpexas projects focused on practical innovation in livestock health and productivity, linking field needs with research partners and implementers. His work spans low- and middle-income country programmes and emerging digital approaches, including precision livestock farming, data-led decision tools, and evaluation of new technologies for real-world use.
+                        </p>
+                        <p>
+                            Through Arpexas, he supports partnership development, stakeholder engagement, and programme execution, contributing to the company’s evidence-building work through field activity, collaboration with universities and industry, and project communications.
+                        </p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Services Section -->
-    <section id="services" class="services">
+    <section class="section section-services" id="services">
         <div class="container">
             <div class="section-header">
-                <div class="section-tag">What We Do</div>
-                <h2 class="section-title">Core Competencies</h2>
-                <p class="section-subtitle">Integrated solutions combining veterinary science, technology development, and strategic implementation</p>
+                <span class="section-tag">Our Workstreams</span>
+                <h2 class="section-title">
+                    Independent Validation and<br>
+                    <em>Strategic Advisory</em>
+                </h2>
+                <p class="section-subtitle">
+                    Founder-led workstreams focused on independent validation, evidence generation,
+                    and responsible deployment of animal health technologies.
+                </p>
             </div>
             
             <div class="services-grid">
                 <div class="service-card">
-                    <div class="service-icon"></div>
-                    <span class="service-number">01</span>
-                    <h3>Research & Development</h3>
-                    <p>End-to-end vaccine and pharmaceutical development with comprehensive regulatory strategy and quality assurance.</p>
-                    <ul class="service-list">
-                        <li>Vaccine Development & Manufacturing</li>
-                        <li>Regulatory Pathway Navigation</li>
-                        <li>Clinical Trial Management</li>
-                        <li>Diagnostic Tool Innovation</li>
-                        <li>Quality Assurance Systems</li>
-                    </ul>
+                    <div class="service-number">01</div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5m-4 0h4"/>
+                        </svg>
+                    </div>
+                    <h3>Vaccine & Diagnostic Development</h3>
+                    <p>
+                        Technical advisory and independent review supporting vaccine, diagnostic,
+                        and pharmaceutical development programmes.
+                    </p>
                 </div>
                 
                 <div class="service-card">
-                    <div class="service-icon"></div>
-                    <span class="service-number">02</span>
-                    <h3>Strategic Partnerships</h3>
-                    <p>Facilitating technology transfer and building sustainable partnerships between research, industry, and implementation.</p>
-                    <ul class="service-list">
-                        <li>Academic-Industry Alliances</li>
-                        <li>Technology Transfer Programs</li>
-                        <li>B2B Partnership Development</li>
-                        <li>SME Business Development</li>
-                        <li>Market Research & Analysis</li>
-                    </ul>
+                    <div class="service-number">02</div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5m-4 0h4"/>
+                        </svg>
+                    </div>
+                    <h3>Precision Livestock Technologies</h3>
+                    <p>
+                        Independent validation of sensor systems, AI-enabled diagnostics, and
+                        precision livestock farming tools, with particular focus on LMIC contexts.
+                    </p>
                 </div>
                 
                 <div class="service-card">
-                    <div class="service-icon"></div>
-                    <span class="service-number">03</span>
-                    <h3>Digital Innovation</h3>
-                    <p>Leveraging AI and digital technologies to transform livestock farming and veterinary care in resource-limited settings.</p>
-                    <ul class="service-list">
-                        <li>Precision Livestock Systems</li>
-                        <li>AI Disease Prediction Models</li>
-                        <li>Digital Health Platforms</li>
-                        <li>Data Analytics Solutions</li>
-                        <li>Capacity Building Programs</li>
-                    </ul>
+                    <div class="service-number">03</div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <h3>Partnership Building</h3>
+                    <p>
+                        B2B connections and Public-Private Partnerships. 
+                        Technology transfer between research and development.
+                    </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="about">
+    <!-- Projects Section -->
+    <section class="section section-projects" id="projects">
         <div class="container">
-            <div class="about-grid">
-                <div class="about-content">
-                    <h2>Transforming Animal Health in Developing Markets</h2>
-                    <p>Arpexas specializes in advancing veterinary medicine and precision livestock farming across Low and Middle Income Countries. Our expertise spans traditional vaccine development to cutting-edge AI-driven farming technologies.</p>
-                    <p>We partner with SMEs, global health organizations, universities, and government departments to deliver sustainable solutions. Our work includes facilitating Bill & Melinda Gates Foundation programs across Africa and India.</p>
-                    <p>Through strategic consulting and technology transfer, we navigate complex regulatory landscapes while implementing solutions that improve animal health, productivity, and farmer livelihoods.</p>
-                    
-                    <div class="about-stats">
-                        <div class="stat-box">
-                            <div class="stat-value">15+</div>
-                            <div class="stat-label">Countries Served</div>
-                        </div>
-                        <div class="stat-box">
-                            <div class="stat-value">50+</div>
-                            <div class="stat-label">Projects Delivered</div>
-                        </div>
-                        <div class="stat-box">
-                            <div class="stat-value">30+</div>
-                            <div class="stat-label">Partner Organizations</div>
-                        </div>
-                        <div class="stat-box">
-                            <div class="stat-value">10M+</div>
-                            <div class="stat-label">Animals Impacted</div>
-                        </div>
+            <div class="section-header">
+                <span class="section-tag">Current Work</span>
+                <h2 class="section-title">
+                    Projects Making<br>
+                    <em>Real Impact</em>
+                </h2>
+            </div>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-tag">Gates Foundation Partnership</div>
+                    <h3>Livestock Health Systems Advisory</h3>
+                    <p>
+                        Technical advisory and evidence support within a multi-year programme supported by the Gates Foundation, focused on strengthening livestock health and production.
+                    </p>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-tag">PLF Validation</div>
+                    <h3>Sensor Technology Assessment</h3>
+                    <p>
+                        Independent validation of wearable sensor technologies for cattle, assessing performance across smallholder and LMIC production systems.
+                    </p>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-tag">Strategic Advisory</div>
+                    <h3>Livestock Sector Transformation</h3>
+                    <p>
+                        Strategic advisory support for livestock sector transformation and national vaccination planning, spanning African and South Asian policy contexts.
+                    </p>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-tag">Evidence Synthesis</div>
+                    <h3>Global Livestock Technology Reports &amp; Synthesis</h3>
+                    <p>
+                        Global evidence synthesis and comparative analysis drawing together Arpexas-led livestock technology reports and reviews, informing funders, policymakers, and implementers on technology performance, applicability, and scalability across production systems.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Network Section -->
+    <section class="section section-network" id="network">
+        <div class="container">
+            <div class="section-header section-header-center">
+                <span class="section-tag">Our Network</span>
+                <h2 class="section-title">
+                    Collaboration at<br>
+                    <em>Every Level</em>
+                </h2>
+            </div>
+            
+            <div class="network-grid">
+                <div class="network-category">
+                    <h3>Academic Partners</h3>
+                    <div class="network-logos">
+                        <div class="network-logo">University of Edinburgh</div>
+                        <div class="network-logo">Royal Veterinary College</div>
+                        <div class="network-logo">Harper Adams University</div>
+                        <div class="network-logo">University of Glasgow</div>
                     </div>
                 </div>
                 
-                <div class="partners">
-                    <h3>Organizations We Work With</h3>
-                    <div class="partner-logos">
-                        <div class="partner-logo">Animal Health Companies</div>
-                        <div class="partner-logo">Research Universities</div>
-                        <div class="partner-logo">BMGF Programs</div>
-                        <div class="partner-logo">Government Agencies</div>
-                        <div class="partner-logo">Biotech SMEs</div>
-                        <div class="partner-logo">NGO Partners</div>
+                <div class="network-category">
+                    <h3>Industry</h3>
+                    <div class="network-logos">
+                        <div class="network-logo">Zoetis</div>
+                        <div class="network-logo">Ceva</div>
+                        <div class="network-logo">Eco Animal Health</div>
+                        <div class="network-logo">McKinsey & Company</div>
+                    </div>
+                </div>
+                
+                <div class="network-category">
+                    <h3>Development & Research</h3>
+                    <div class="network-logos">
+                        <div class="network-logo">Gates Foundation</div>
+                        <div class="network-logo">ILRI</div>
+                        <div class="network-logo">GALVmed</div>
+                        <div class="network-logo">Moredun Research Institute</div>
                     </div>
                 </div>
             </div>
@@ -748,179 +1121,109 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="contact">
+    <section class="section section-contact" id="contact">
         <div class="container">
-            <div class="contact-wrapper">
-                <div class="contact-info">
-                    <h2>Let's Discuss Your Project</h2>
-                    <p>Whether you're developing new vaccines, implementing precision farming systems, or seeking strategic partnerships, we're here to help.</p>
+            <div class="contact-grid">
+                <div class="contact-content">
+                    <span class="section-tag">Get in Touch</span>
+                    <h2 class="section-title">
+                        Connect with<br>
+                        <em>Arpexas</em>
+                    </h2>
+                    <p class="contact-intro">
+                        For professional enquiries regarding independent validation and strategic advisory, please contact us below.
+                    </p>
                     
                     <div class="contact-details">
                         <div class="contact-item">
-                            <label>Email</label>
-                            <span>info@arpexas.com</span>
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="contact-label">Email</span>
+                                <a href="mailto:contact@arpexas.com" class="contact-value">contact@arpexas.com</a>
+                            </div>
                         </div>
+                        
                         <div class="contact-item">
-                            <label>Response Time</label>
-                            <span>Within 24 hours</span>
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="contact-label">Phone</span>
+                                <a href="tel:+447870974705" class="contact-value">+44 7870 974705</a>
+                            </div>
                         </div>
+                        
                         <div class="contact-item">
-                            <label>Headquarters</label>
-                            <span>United Kingdom</span>
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="contact-label">Location</span>
+                                <span class="contact-value">Scotland, United Kingdom</span>
+                            </div>
                         </div>
-                    </div>
-                    
-                    <div class="contact-logo">
-                        <img src="arpexas-logo-circle.png" alt="Arpexas" onerror="this.style.display='none'">
                     </div>
                 </div>
                 
-                <form class="contact-form">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="firstName">First Name *</label>
-                            <input type="text" id="firstName" name="firstName" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="lastName">Last Name *</label>
-                            <input type="text" id="lastName" name="lastName" required>
-                        </div>
+                <div class="contact-cta">
+                    <div class="cta-card">
+                        <h3>Professional Enquiries</h3>
+                        <p>
+                            We endeavour to respond to all professional enquiries within two working days. Please contact us to discuss your requirements or to request further information.
+                        </p>
+                        <a href="mailto:contact@arpexas.com" class="btn btn-primary btn-large">
+                            Contact Arpexas
+                            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
                     </div>
-                    
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="email">Email Address *</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="phone">Phone Number</label>
-                            <input type="tel" id="phone" name="phone">
-                        </div>
-                    </div>
-                    
-                    <div class="form-group full">
-                        <label for="organization">Organization *</label>
-                        <input type="text" id="organization" name="organization" required>
-                    </div>
-                    
-                    <div class="form-group full">
-                        <label for="service">Service Area of Interest</label>
-                        <select id="service" name="service">
-                            <option value="">Select a service area</option>
-                            <option value="research">Research & Development</option>
-                            <option value="partnerships">Strategic Partnerships</option>
-                            <option value="digital">Digital Innovation</option>
-                            <option value="consulting">General Consulting</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group full">
-                        <label for="message">Project Details *</label>
-                        <textarea id="message" name="message" required placeholder="Please describe your project requirements and how we can assist..."></textarea>
-                    </div>
-                    
-                    <button type="submit" class="submit-btn">Submit Inquiry</button>
-                </form>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Professional Footer -->
-    <footer>
+    <!-- Footer -->
+    <footer class="footer">
         <div class="container">
-            <div class="footer-top">
+            <div class="footer-grid">
                 <div class="footer-brand">
-                    <div class="footer-logo-wrapper">
-                        <img src="arpexas-logo-circle.png" alt="Arpexas" class="footer-logo" onerror="this.style.display='none'">
-                        <h3>ARPEXAS</h3>
-                    </div>
-                    <p>Advancing global animal health through strategic consulting, innovative research, and technology transfer in Low and Middle Income Countries.</p>
+                    <a href="#" class="footer-logo">
+                        <img src="arpexas-logo-circle.png" alt="Arpexas logo" class="logo-image">
+                        <span>ARPEXAS</span>
+                    </a>
+                    <p>
+                        Independent validation and strategic consulting for 
+                        livestock technology and veterinary medicines.
+                    </p>
                 </div>
                 
-                <div class="footer-column">
-                    <h4>Services</h4>
-                    <ul>
-                        <li><a href="#services">Research & Development</a></li>
-                        <li><a href="#services">Strategic Partnerships</a></li>
-                        <li><a href="#services">Digital Innovation</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-column">
-                    <h4>Company</h4>
-                    <ul>
-                        <li><a href="#about">About Us</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-column">
-                    <h4>Contact</h4>
-                    <ul>
-                        <li>info@arpexas.com</li>
-                        <li>United Kingdom</li>
-                    </ul>
+                <div class="footer-links">
+                    <h4>Connect</h4>
+                    <a href="mailto:contact@arpexas.com">contact@arpexas.com</a>
+                    <a href="tel:+447870974705">+44 7870 974705</a>
+                    <a href="https://www.linkedin.com/company/arpexas/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.22 8.98h4.56V24H.22zM8.98 8.98h4.38v2.05h.06c.61-1.16 2.1-2.38 4.32-2.38 4.62 0 5.47 3.04 5.47 6.99V24h-4.56v-6.41c0-1.53-.03-3.5-2.13-3.5-2.13 0-2.46 1.66-2.46 3.38V24H8.98z"/>
+                        </svg>
+                    </a>
                 </div>
             </div>
             
             <div class="footer-bottom">
-                <div>&copy; 2025 Arpexas Ltd. All rights reserved.</div>
-                <div>Professional Veterinary Consulting</div>
+                <p>&copy; 2025 Arpexas (Scotland) Ltd. All rights reserved.</p>
             </div>
         </div>
     </footer>
-
-    <script>
-        // Smooth scrolling for navigation
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Form submission handler
-        document.querySelector('.contact-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Collect form data
-            const formData = new FormData(this);
-            const data = Object.fromEntries(formData);
-            
-            console.log('Form submitted:', data);
-            
-            // Display success message
-            alert('Thank you for your inquiry. We will respond within 24 hours.');
-            
-            // Reset form
-            this.reset();
-        });
-
-        // Add subtle animations on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver(function(entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        // Observe elements for animation
-        document.querySelectorAll('.service-card, .stat-box').forEach(el => {
-            observer.observe(el);
-        });
-    </script>
 </body>
 </html>
